@@ -297,25 +297,28 @@ GET /api/config/performance        # Performance configuration
 
 ## 🧪 Testing & Validation
 
+Verify the project with the orchestration script, API health endpoint, and the validation commands that ship with the existing modules.
+
 ### System Health Checks:
 ```bash
 # Check clustering system status
-python data_lake/scripts/test_clustering_status.py
+./run_games_clustering_system.sh status
 
 # Validate API endpoints
 curl http://localhost:5000/api/health
+./run_games_clustering_system.sh test
 
-# Test MinIO connectivity
+# Upload raw data to MinIO (requires MinIO on localhost:9000)
 python data_lake/scripts/upload_to_minio.py
 ```
 
 ### Data Quality Validation:
 ```bash
-# Data governance checks
-python data_lake/scripts/data_governance.py --check-quality
+# Data governance audit
+python data_lake/scripts/data_governance.py audit
 
-# Sentiment analysis validation
-python data_lake/scripts/sentiment_analyzer.py --test
+# Sentiment analysis validation (built-in sample reviews)
+python data_lake/scripts/sentiment_analyzer.py
 ```
 
 ## 📈 Performance Optimization
@@ -351,12 +354,11 @@ services:
 
 ### Application Deployment
 ```bash
-# Build & run dengan Docker
-docker build -t gaming-analytics .
-docker run -p 5000:5000 gaming-analytics
-
-# Atau gunakan compose untuk full stack
+# Start infrastructure services
 docker-compose up -d
+
+# Then launch the application stack
+./run_games_clustering_system.sh start
 ```
 
 ## 🔧 Configuration Files
@@ -411,20 +413,21 @@ Project ini mengimplementasikan best practices dari:
 ### Development Workflow
 ```bash
 # Setup development environment
-git clone https://github.com/your-repo/BIGD-FP.git
+git clone https://github.com/Gandhiert/BIGD-FP.git
 cd BIGD-FP
 python -m venv venv
 source venv/bin/activate
 pip install -r requirements.txt
 
-# Run tests
-python -m pytest tests/
+# Verify the project
+./run_games_clustering_system.sh status
+curl http://localhost:5000/api/health
 ```
 
 ### Code Standards
 - **Python**: PEP 8 compliance dengan type hints
 - **Documentation**: Comprehensive docstrings untuk semua functions
-- **Testing**: Unit tests untuk critical components
+- **Testing**: Verify changes with the health checks and validation commands above
 - **Performance**: Benchmark requirements untuk ML pipelines
 
 ## 📞 Support & Contact
